@@ -1,0 +1,338 @@
+ClrHome
+ClrDraw
+AxesOff
+CoordOff
+GridOff
+ZStandard
+104->Xmax
+72->Ymax
+ZInteger
+"6X+5->|u
+"6Y+5->|v
+Pxl-On(44,23
+Line(48,35,48,48
+Line(36,41,47,36
+Line(60,41,49,36
+Line(36,42,36,53
+Line(60,42,60,53
+Line(36,54,47,49
+Line(60,54,49,49
+Line(38,55,47,59
+Line(58,55,49,59
+Pxl-On(2,48
+Text(~1,11,10,"MINE
+Text(~1,11,64,"CALC
+Text(38,20,"By Brian Stottler
+Text(47,3,"Alpha 0.90 Compact Edition
+Text(47,5,"*IAN GILBERT DEV EDITION*
+Text(56,24,"Press Enter. . .
+pxl-Test(44,23)->I
+Pause 
+ClrDraw
+If not(I
+Then
+Text(~1,9,30,"ERROR:
+Text(20,2,"Please exit and press 'Table'
+Text(29,10,"[2nd + Graph] and then 
+Text(38,14,"restart the program.
+Text(56,17,"Press Enter To Exit
+Pause 
+Goto 1
+End
+Menu("Options:","New",2,"Load",3,"Controls",4,"Exit",1
+Lbl 4
+Text(1,34,"Controls
+Text(12,1,"Move:  Arrows
+Text(20,1,"Dig/Place:  Numpad 'Arrows'
+Text(28,1,"Select Item:  ) and (
+Text(36,1,"Exit:  2nd
+Text(56,24,"Press Enter. . .
+Pause 
+ClrDraw
+End
+Lbl 1
+AxesOn
+CoordOn
+ZStandard
+ClrHome
+Return
+Lbl 2
+DelVar [A]
+[[5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5][5,5,0,0,0,5,5,5,5,5,5,5,5,5,5,5][5,0,0,0,0,0,5,5,5,5,5,5,5,5,5,5][5,5,0,0,0,0,0,0,0,0,5,5,5,5,5,5][2,2,2,2,2,0,0,0,0,0,0,5,5,5,5,5][0,0,3,0,2,2,0,0,2,0,0,0,1,2,2,2][0,0,3,0,0,2,2,2,2,2,0,0,1,2,2,2][0,4,3,4,0,0,0,0,0,0,0,0,0,0,0,0][0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0->[A]
+SetUpEditor |LMC
+6->dim(|LMC
+6->|LMC(1
+7->|LMC(2
+0->|LMC(3
+0->|LMC(4
+0->|LMC(5
+5->|LMC(6
+Lbl 3
+UnArchive [A]
+SetUpEditor |LMC
+Text(1,1,"Loading. . .
+For(X,0,15)
+For(Y,0,8)
+[A](Y+1,X+1->U
+If U=1
+Then
+Text(57-6Y,6X+1,"| |
+Line(6X+1,|v,6X+4,|v
+Line(6X+1,6Y+3,6X+4,6Y+3
+Line(6X+1,6Y+1,6X+4,6Y+1
+End
+If U=5
+Then
+Line(|u,|v,|u,6Y
+Line(6X,6Y,6X,|v
+Line(6X,|v,|u,|v
+Line(|u,6Y,6X,6Y
+Line(6X+1,6Y+3,6X+2,6Y+4
+Line(6X+2,6Y+1,6X+4,6Y+4
+Line(6X+3,6Y+1,6X+4,6Y+2
+End
+If U=2
+Then
+Line(6X,6Y,6X,|v
+Line(6X,|v,|u,|v
+Line(|u,|v,|u,6Y
+Line(|u,6Y,6X,6Y
+End
+If U=3
+Then
+Line(|u,|v,|u,6Y
+Line(6X,6Y,6X,|v
+Line(6X,|v,|u,|v
+Line(|u,6Y,6X,6Y
+Line(6X+2,6Y,6X+2,|v
+Line(6X+4,6Y,6X+4,|v
+End
+If U=4
+Then
+Line(6X,6Y+4,6X+1,|v
+Line(6X,6Y+2,6X+3,|v
+Line(6X,6Y,|u,|v
+Line(6X+2,6Y,|u,6Y+3
+Line(6X+4,6Y,|u,6Y+1
+End
+End
+End
+Text(~1,1,1,"      "
+Line(9,56,19,56
+Line(0,54,94,54
+Line(0,54,0,62
+Line(94,54,94,62
+Line(2,57,2,62
+Line(2,62,7,62
+Line(7,62,7,57
+Line(7,57,2,57
+Line(3,60,4,61
+Line(4,58,6,61
+Line(5,58,6,59
+Line(21,57,21,62
+Line(21,62,26,62
+Line(26,62,26,57
+Line(26,57,21,57
+Line(40,57,40,62
+Line(40,62,45,62
+Line(45,62,45,57
+Line(45,57,40,57
+Line(42,57,42,62
+Line(44,57,44,62
+Text(0,60,"| |
+Line(60,62,63,62
+Line(60,60,63,60
+Line(60,58,63,58
+|LMC(3->C
+|LMC(4->E
+|LMC(5->W
+|LMC(6->L
+Text(0,9,C
+Text(0,28,E
+Text(0,47,W
+Text(0,66,L
+|LMC(1->X
+|LMC(2->Y
+0->I
+0->F
+Line(6X+1,|v,6X+4,|v
+Line(6X+1,6Y+4,6X+4,6Y+4
+Line(6X+2,6Y+3,6X+3,6Y+3
+Line(6X+1,6Y+2,6X+4,6Y+2
+Line(6X+1,6Y,6X+4,6Y
+Line(6X,6Y+4,6X,6Y+1
+Line(|u,6Y+4,|u,6Y+1
+Repeat 0
+If Y>0
+Then
+If [A](Y,X+1)=0 and [A](Y+1,X+1)!=1
+Then
+Text(57-6Y,6X,"      "
+Y-1->Y
+Line(6X+1,|v,6X+4,|v
+Line(6X+1,6Y+4,6X+4,6Y+4
+Line(6X+2,6Y+3,6X+3,6Y+3
+Line(6X+1,6Y+2,6X+4,6Y+2
+Line(6X+1,6Y,6X+4,6Y
+Line(6X,6Y+4,6X,6Y+1
+Line(|u,6Y+4,|u,6Y+1
+End
+End
+getKey->K
+If Ans
+Then
+Text(57-6Y,6X,"      "
+X->A
+Y->B
+min(15,max(0,X+sum(DeltaList(K={24,26->X
+min(8,max(0,Y+sum(DeltaList(K={34,25->Y
+If [A](Y+1,X+1)>1
+Then
+If Y<8
+Then
+If [A](Y+2,X+1)<2
+Then
+Y+1->Y
+Else
+A->X
+B->Y
+End
+End
+Else
+Text(57-6Y,6X,"      "
+End
+If AB!=XY and [A](B+1,A+1)=1
+Then
+Line(6A+1,6B+5,6A+4,6B+5
+Line(6A+1,6B+3,6A+4,6B+3
+Line(6A+1,6B+1,6A+4,6B+1
+Line(6A+1,6B,6A+1,6B+5
+Line(6A+4,6B,6A+4,6B+5
+End
+Line(6X+1,|v,6X+4,|v
+Line(6X+1,6Y+4,6X+4,6Y+4
+Line(6X+2,6Y+3,6X+3,6Y+3
+Line(6X+1,6Y+2,6X+4,6Y+2
+Line(6X+1,6Y,6X+4,6Y
+Line(6X,6Y+4,6X,6Y+1
+Line(|u,6Y+4,|u,6Y+1
+If K=63(I>0
+Then
+I-1->I
+19I+9->P
+Line(9,56,77,56,0
+Line(P,56,P+10,56
+End
+If K=64(I<3
+Then
+I+1->I
+19I+9->P
+Line(9,56,77,56,0
+Line(P,56,P+10,56
+End
+If K=21
+Then
+X->|LMC(1
+Y->|LMC(2
+C->|LMC(3
+E->|LMC(4
+W->|LMC(5
+L->|LMC(6
+Archive |LMC
+ClrDraw
+AxesOn
+CoordOn
+ZStandard
+ClrHome
+Return
+End
+If K=82(X>0
+Then
+6X-6->T
+6Y->G
+1->F
+End
+If K=73(Y<8
+Then
+6Y+6->G
+6X->T
+1->F
+End
+If K=84(X<15
+Then
+6X+6->T
+6Y->G
+1->F
+End
+If K=93(Y>0
+Then
+6Y-6->G
+6X->T
+1->F
+End
+If F
+Then
+0->F
+[A](G/6+1,T/6+1->U
+If not(U
+Then
+If not(I)(C
+Then
+C-1->C
+5->[A](G/6+1,T/6+1
+Line(T,G,T,G+5
+Line(T,G+5,T+5,G+5
+Line(T+5,G+5,T+5,G
+Line(T+5,G,T,G
+Line(T+1,G+3,T+2,G+4
+Line(T+2,G+1,T+4,G+4
+Line(T+3,G+1,T+4,G+2
+End
+If I=1 and E
+Then
+E-1->E
+2->[A](G/6+1,T/6+1
+Line(T,G,T,G+5
+Line(T,G+5,T+5,G+5
+Line(T+5,G+5,T+5,G
+Line(T,G,T+5,G
+End
+If I=2 and W
+Then
+W-1->W
+3->[A](G/6+1,T/6+1
+Line(T+5,G+5,T+5,G
+Line(T,G,T,G+5
+Line(T,G+5,T+5,G+5
+Line(T+5,G,T,G
+Line(T+2,G,T+2,G+5
+Line(T+4,G,T+4,G+5
+End
+If I=3 and L
+Then
+L-1->L
+1->[A](G/6+1,T/6+1
+Text(57-G,T+1,"| |
+Line(T+1,G+5,T+4,G+5
+Line(T+1,G+3,T+4,G+3
+Line(T+1,G+1,T+4,G+1
+End
+Else
+C+(U=5->C
+E+(U=2->E
+W+(U=3->W
+L+(U=1->L
+0->[A](G/6+1,T/6+1
+Text(57-G,T,"      "
+End
+Text(0,9,"        "
+Text(0,9,C
+Text(0,28,"        "
+Text(0,28,E
+Text(0,47,"        "
+Text(0,47,W
+Text(0,66,"        "
+Text(0,66,L
+End
+End
+End
